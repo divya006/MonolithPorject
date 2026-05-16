@@ -22,6 +22,7 @@ public class UserController {
 
     @PostMapping("/register")
     public UserResponse register(@Valid  @RequestBody RegisterRequest registerRequest){
+        System.out.println(registerRequest);
         return userService.registerUser(registerRequest);
     }
 
@@ -37,5 +38,7 @@ public class UserController {
             e.printStackTrace();
            return  ResponseEntity.status(401).build();
         }
+
+
     }
 }
